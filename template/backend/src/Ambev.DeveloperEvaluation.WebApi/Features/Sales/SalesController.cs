@@ -6,11 +6,13 @@ using Ambev.DeveloperEvaluation.WebApi.Features.Sales.CreateSale;
 using Ambev.DeveloperEvaluation.WebApi.Features.Sales.GetSale;
 using Ambev.DeveloperEvaluation.WebApi.Features.Sales.DeleteSale;
 using Ambev.DeveloperEvaluation.WebApi.Features.Sales.CancelSale;
+using Ambev.DeveloperEvaluation.WebApi.Features.Sales.ReactivateSale;
 using Ambev.DeveloperEvaluation.WebApi.Features.Sales.UpdateSale;
 using Ambev.DeveloperEvaluation.Application.Sales.CreateSale;
 using Ambev.DeveloperEvaluation.Application.Sales.GetSale;
 using Ambev.DeveloperEvaluation.Application.Sales.DeleteSale;
 using Ambev.DeveloperEvaluation.Application.Sales.CancelSale;
+using Ambev.DeveloperEvaluation.Application.Sales.ReactivateSale;
 using Ambev.DeveloperEvaluation.Application.Sales.UpdateSale;
 
 namespace Ambev.DeveloperEvaluation.WebApi.Features.Sales;
@@ -114,7 +116,29 @@ public class SalesController : BaseController
         var command = new CancelSaleCommand { Id = id };
         await _mediator.Send(command, cancellationToken);
 
-        return base.Ok(new ApiResponse { Success = true, Message = "Sale cancelled successfully" });
+        return Ok("Sale cancelled successfully");
+    }
+
+    /// <summary>
+    /// Reactivates a cancelled sale.
+    /// </summary>
+    [HttpPatch("{id}/reactivate")]
+    [ProducesResponseType(typeof(ApiResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ApiResponse), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiResponse), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> ReactivateSale([FromRoute] Guid id, CancellationToken cancellationToken)
+    {
+        var request = new ReactivateSaleRequest { Id = id };
+        var validator = new ReactivateSaleRequestValidator();
+        var validationResult = await validator.ValidateAsync(request, cancellationToken);
+
+        if (!validationResult.IsValid)
+            return BadRequest(validationResult.Errors);
+
+        var command = new ReactivateSaleCommand { Id = id };
+        await _mediator.Send(command, cancellationToken);
+
+        return Ok("Sale reactivated successfully");
     }
 
     /// <summary>
@@ -136,6 +160,6 @@ public class SalesController : BaseController
         var command = new DeleteSaleCommand { Id = id };
         await _mediator.Send(command, cancellationToken);
 
-        return base.Ok(new ApiResponse { Success = true, Message = "Sale deleted successfully" });
+        return Ok(new ApiResponse { Success = true, Message = "Sale deleted successfully" });
     }
 }

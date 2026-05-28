@@ -13,6 +13,9 @@ public class BaseController : ControllerBase
     protected string GetCurrentUserEmail() =>
         User.FindFirst(ClaimTypes.Email)?.Value ?? throw new NullReferenceException();
 
+    protected IActionResult Ok(string message) =>
+            base.Ok(new ApiResponse { Success = true, Message = message });
+
     protected IActionResult Ok<T>(T data) =>
             base.Ok(new ApiResponseWithData<T> { Data = data, Success = true });
 

@@ -34,7 +34,7 @@ public class UpdateSaleHandler : IRequestHandler<UpdateSaleCommand, UpdateSaleRe
             throw new KeyNotFoundException($"Sale with ID {command.Id} not found.");
 
         if (sale.IsCancelled)
-            throw new InvalidOperationException("Cannot update a cancelled sale.");
+            throw new DomainException("Cannot update a cancelled sale.");
 
         sale.SaleNumber = command.SaleNumber;
         sale.SaleDate = command.SaleDate;

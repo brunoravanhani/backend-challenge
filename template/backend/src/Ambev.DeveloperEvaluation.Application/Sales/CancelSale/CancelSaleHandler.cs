@@ -29,7 +29,7 @@ public class CancelSaleHandler : IRequestHandler<CancelSaleCommand, CancelSaleRe
             throw new KeyNotFoundException($"Sale with ID {command.Id} not found.");
 
         if (sale.IsCancelled)
-            throw new InvalidOperationException($"Sale with ID {command.Id} is already cancelled.");
+            throw new DomainException($"Sale with ID {command.Id} is already cancelled.");
 
         sale.Cancel();
         await _saleRepository.SaveChangesAsync(cancellationToken);

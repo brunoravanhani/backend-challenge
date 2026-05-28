@@ -29,7 +29,7 @@ public class ReactivateSaleHandler : IRequestHandler<ReactivateSaleCommand, Reac
             throw new KeyNotFoundException($"Sale with ID {command.Id} not found.");
 
         if (!sale.IsCancelled)
-            throw new InvalidOperationException($"Sale with ID {command.Id} is not cancelled.");
+            throw new DomainException($"Sale with ID {command.Id} is not cancelled.");
 
         sale.Reactivate();
         await _saleRepository.SaveChangesAsync(cancellationToken);

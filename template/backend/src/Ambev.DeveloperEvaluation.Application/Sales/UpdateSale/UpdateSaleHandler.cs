@@ -29,10 +29,9 @@ public class UpdateSaleHandler : IRequestHandler<UpdateSaleCommand, UpdateSaleRe
         if (!validationResult.IsValid)
             throw new ValidationException(validationResult.Errors);
 
-        var sale = await _saleRepository.GetByIdAsync(command.Id, cancellationToken);
-        if (sale is null)
-            throw new KeyNotFoundException($"Sale with ID {command.Id} not found.");
-
+        var sale = await _saleRepository.GetByIdAsync(command.Id, cancellationToken) 
+            ?? throw new KeyNotFoundException($"Sale with ID {command.Id} not found.");
+        
         if (sale.IsCancelled)
             throw new DomainException("Cannot update a cancelled sale.");
 

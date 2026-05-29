@@ -1,5 +1,6 @@
 using MediatR;
 using FluentValidation;
+using Microsoft.Extensions.Logging;
 using Ambev.DeveloperEvaluation.Domain.Repositories;
 using Ambev.DeveloperEvaluation.Domain.Specifications;
 using Ambev.DeveloperEvaluation.Common.Messaging;
@@ -14,11 +15,13 @@ public class CancelSaleHandler : IRequestHandler<CancelSaleCommand, CancelSaleRe
 {
     private readonly ISaleRepository _saleRepository;
     private readonly IEventPublisher _eventPublisher;
+    private readonly ILogger<CancelSaleHandler> _logger;
 
-    public CancelSaleHandler(ISaleRepository saleRepository, IEventPublisher eventPublisher)
+    public CancelSaleHandler(ISaleRepository saleRepository, IEventPublisher eventPublisher, ILogger<CancelSaleHandler> logger)
     {
         _saleRepository = saleRepository;
         _eventPublisher = eventPublisher;
+        _logger = logger;
     }
 
     public async Task<CancelSaleResponse> Handle(CancelSaleCommand command, CancellationToken cancellationToken)
@@ -45,6 +48,9 @@ public class CancelSaleHandler : IRequestHandler<CancelSaleCommand, CancelSaleRe
             SaleId = sale.Id,
             SaleNumber = sale.SaleNumber
         }, cancellationToken);
+
+        _logger.LogInformation("Sale cancelled successfully. SaleId: {SaleId}, SaleNumber: {SaleNumber}",
+            sale.Id, sale.SaleNumber);
 
         return new CancelSaleResponse { Success = true };
     }

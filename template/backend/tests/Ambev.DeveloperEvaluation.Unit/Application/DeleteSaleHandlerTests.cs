@@ -1,6 +1,7 @@
 using Ambev.DeveloperEvaluation.Application.Sales.DeleteSale;
 using Ambev.DeveloperEvaluation.Domain.Repositories;
 using FluentAssertions;
+using Microsoft.Extensions.Logging;
 using NSubstitute;
 using Xunit;
 
@@ -17,7 +18,7 @@ public class DeleteSaleHandlerTests
     public DeleteSaleHandlerTests()
     {
         _saleRepository = Substitute.For<ISaleRepository>();
-        _handler = new DeleteSaleHandler(_saleRepository);
+        _handler = new DeleteSaleHandler(_saleRepository, Substitute.For<ILogger<DeleteSaleHandler>>());
     }
 
     /// <summary>

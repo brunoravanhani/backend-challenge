@@ -3,6 +3,7 @@ using Ambev.DeveloperEvaluation.Domain.Entities;
 using Ambev.DeveloperEvaluation.Domain.Repositories;
 using AutoMapper;
 using FluentAssertions;
+using Microsoft.Extensions.Logging;
 using NSubstitute;
 using Xunit;
 
@@ -21,7 +22,7 @@ public class GetSaleHandlerTests
     {
         _saleRepository = Substitute.For<ISaleRepository>();
         _mapper = Substitute.For<IMapper>();
-        _handler = new GetSaleHandler(_saleRepository, _mapper);
+        _handler = new GetSaleHandler(_saleRepository, _mapper, Substitute.For<ILogger<GetSaleHandler>>());
     }
 
     private static Sale CreateSale()

@@ -3,6 +3,7 @@ using Ambev.DeveloperEvaluation.Common.Messaging;
 using Ambev.DeveloperEvaluation.Domain.Entities;
 using Ambev.DeveloperEvaluation.Domain.Repositories;
 using FluentAssertions;
+using Microsoft.Extensions.Logging;
 using NSubstitute;
 using Xunit;
 
@@ -21,7 +22,7 @@ public class ReactivateSaleHandlerTests
     {
         _saleRepository = Substitute.For<ISaleRepository>();
         _eventPublisher = Substitute.For<IEventPublisher>();
-        _handler = new ReactivateSaleHandler(_saleRepository, _eventPublisher);
+        _handler = new ReactivateSaleHandler(_saleRepository, _eventPublisher, Substitute.For<ILogger<ReactivateSaleHandler>>());
     }
 
     private static Sale CreateCancelledSale()

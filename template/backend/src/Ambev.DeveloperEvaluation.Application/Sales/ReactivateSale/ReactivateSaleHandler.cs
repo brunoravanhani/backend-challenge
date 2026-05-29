@@ -1,5 +1,6 @@
 using MediatR;
 using FluentValidation;
+using Microsoft.Extensions.Logging;
 using Ambev.DeveloperEvaluation.Domain.Repositories;
 using Ambev.DeveloperEvaluation.Domain.Specifications;
 using Ambev.DeveloperEvaluation.Common.Messaging;
@@ -14,11 +15,13 @@ public class ReactivateSaleHandler : IRequestHandler<ReactivateSaleCommand, Reac
 {
     private readonly ISaleRepository _saleRepository;
     private readonly IEventPublisher _eventPublisher;
+    private readonly ILogger<ReactivateSaleHandler> _logger;
 
-    public ReactivateSaleHandler(ISaleRepository saleRepository, IEventPublisher eventPublisher)
+    public ReactivateSaleHandler(ISaleRepository saleRepository, IEventPublisher eventPublisher, ILogger<ReactivateSaleHandler> logger)
     {
         _saleRepository = saleRepository;
         _eventPublisher = eventPublisher;
+        _logger = logger;
     }
 
     public async Task<ReactivateSaleResponse> Handle(ReactivateSaleCommand command, CancellationToken cancellationToken)
@@ -45,6 +48,9 @@ public class ReactivateSaleHandler : IRequestHandler<ReactivateSaleCommand, Reac
             SaleId = sale.Id,
             SaleNumber = sale.SaleNumber
         }, cancellationToken);
+
+        _logger.LogInformation("Sale reactivated successfully. SaleId: {SaleId}, SaleNumber: {SaleNumber}",
+            sale.Id, sale.SaleNumber);
 
         return new ReactivateSaleResponse { Success = true };
     }

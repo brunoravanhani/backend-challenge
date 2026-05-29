@@ -4,6 +4,7 @@ using Ambev.DeveloperEvaluation.Domain.Entities;
 using Ambev.DeveloperEvaluation.Domain.Repositories;
 using AutoMapper;
 using FluentAssertions;
+using Microsoft.Extensions.Logging;
 using NSubstitute;
 using Xunit;
 
@@ -24,7 +25,7 @@ public class UpdateSaleHandlerTests
         _saleRepository = Substitute.For<ISaleRepository>();
         _mapper = Substitute.For<IMapper>();
         _eventPublisher = Substitute.For<IEventPublisher>();
-        _handler = new UpdateSaleHandler(_saleRepository, _mapper, _eventPublisher);
+        _handler = new UpdateSaleHandler(_saleRepository, _mapper, _eventPublisher, Substitute.For<ILogger<UpdateSaleHandler>>());
     }
 
     private static Sale CreateActiveSale()

@@ -1,6 +1,7 @@
 using AutoMapper;
 using MediatR;
 using FluentValidation;
+using Microsoft.Extensions.Logging;
 using Ambev.DeveloperEvaluation.Domain.Repositories;
 using Ambev.DeveloperEvaluation.Domain.Entities;
 using Ambev.DeveloperEvaluation.Common.Messaging;
@@ -16,12 +17,14 @@ public class CreateSaleHandler : IRequestHandler<CreateSaleCommand, CreateSaleRe
     private readonly ISaleRepository _saleRepository;
     private readonly IMapper _mapper;
     private readonly IEventPublisher _eventPublisher;
+    private readonly ILogger<CreateSaleHandler> _logger;
 
-    public CreateSaleHandler(ISaleRepository saleRepository, IMapper mapper, IEventPublisher eventPublisher)
+    public CreateSaleHandler(ISaleRepository saleRepository, IMapper mapper, IEventPublisher eventPublisher, ILogger<CreateSaleHandler> logger)
     {
         _saleRepository = saleRepository;
         _mapper = mapper;
         _eventPublisher = eventPublisher;
+        _logger = logger;
     }
 
     public async Task<CreateSaleResult> Handle(CreateSaleCommand command, CancellationToken cancellationToken)
@@ -53,6 +56,9 @@ public class CreateSaleHandler : IRequestHandler<CreateSaleCommand, CreateSaleRe
             Branch = created.Branch,
             TotalAmount = created.TotalAmount
         }, cancellationToken);
+
+        _logger.LogInformation("Sale created successfully. SaleId: {SaleId}, SaleNumber: {SaleNumber}, CustomerId: {CustomerId}, TotalAmount: {TotalAmount}",
+            created.Id, created.SaleNumber, created.CustomerId, created.TotalAmount);
 
         return _mapper.Map<CreateSaleResult>(created);
     }

@@ -1,4 +1,5 @@
 using Ambev.DeveloperEvaluation.Application.Sales.UpdateSale;
+using Ambev.DeveloperEvaluation.Common.Messaging;
 using Ambev.DeveloperEvaluation.Domain.Entities;
 using Ambev.DeveloperEvaluation.Domain.Repositories;
 using AutoMapper;
@@ -15,13 +16,15 @@ public class UpdateSaleHandlerTests
 {
     private readonly ISaleRepository _saleRepository;
     private readonly IMapper _mapper;
+    private readonly IEventPublisher _eventPublisher;
     private readonly UpdateSaleHandler _handler;
 
     public UpdateSaleHandlerTests()
     {
         _saleRepository = Substitute.For<ISaleRepository>();
         _mapper = Substitute.For<IMapper>();
-        _handler = new UpdateSaleHandler(_saleRepository, _mapper);
+        _eventPublisher = Substitute.For<IEventPublisher>();
+        _handler = new UpdateSaleHandler(_saleRepository, _mapper, _eventPublisher);
     }
 
     private static Sale CreateActiveSale()

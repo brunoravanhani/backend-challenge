@@ -1,4 +1,5 @@
 using Ambev.DeveloperEvaluation.Application.Sales.CancelSale;
+using Ambev.DeveloperEvaluation.Common.Messaging;
 using Ambev.DeveloperEvaluation.Domain.Entities;
 using Ambev.DeveloperEvaluation.Domain.Repositories;
 using FluentAssertions;
@@ -13,12 +14,14 @@ namespace Ambev.DeveloperEvaluation.Unit.Application;
 public class CancelSaleHandlerTests
 {
     private readonly ISaleRepository _saleRepository;
+    private readonly IEventPublisher _eventPublisher;
     private readonly CancelSaleHandler _handler;
 
     public CancelSaleHandlerTests()
     {
         _saleRepository = Substitute.For<ISaleRepository>();
-        _handler = new CancelSaleHandler(_saleRepository);
+        _eventPublisher = Substitute.For<IEventPublisher>();
+        _handler = new CancelSaleHandler(_saleRepository, _eventPublisher);
     }
 
     private static Sale CreateActiveSale()

@@ -1,6 +1,7 @@
 using MediatR;
 using FluentValidation;
 using Ambev.DeveloperEvaluation.Domain.Repositories;
+using Ambev.DeveloperEvaluation.Domain.Specifications;
 
 namespace Ambev.DeveloperEvaluation.Application.Sales.CancelSale;
 
@@ -28,7 +29,8 @@ public class CancelSaleHandler : IRequestHandler<CancelSaleCommand, CancelSaleRe
         if (sale is null)
             throw new KeyNotFoundException($"Sale with ID {command.Id} not found.");
 
-        if (sale.IsCancelled)
+        var activeSaleSpec = new ActiveSaleSpecification();
+        if (!activeSaleSpec.IsSatisfiedBy(sale))
             throw new DomainException($"Sale with ID {command.Id} is already cancelled.");
 
         sale.Cancel();

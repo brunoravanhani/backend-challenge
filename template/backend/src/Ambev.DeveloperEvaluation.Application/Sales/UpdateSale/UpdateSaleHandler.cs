@@ -3,6 +3,7 @@ using MediatR;
 using FluentValidation;
 using Ambev.DeveloperEvaluation.Domain.Repositories;
 using Ambev.DeveloperEvaluation.Domain.Entities;
+using Ambev.DeveloperEvaluation.Domain.Specifications;
 
 namespace Ambev.DeveloperEvaluation.Application.Sales.UpdateSale;
 
@@ -31,8 +32,9 @@ public class UpdateSaleHandler : IRequestHandler<UpdateSaleCommand, UpdateSaleRe
 
         var sale = await _saleRepository.GetByIdAsync(command.Id, cancellationToken) 
             ?? throw new KeyNotFoundException($"Sale with ID {command.Id} not found.");
-        
-        if (sale.IsCancelled)
+
+        var activeSaleSpec = new ActiveSaleSpecification();
+        if (!activeSaleSpec.IsSatisfiedBy(sale))
             throw new DomainException("Cannot update a cancelled sale.");
 
         sale.SaleDate = command.SaleDate;

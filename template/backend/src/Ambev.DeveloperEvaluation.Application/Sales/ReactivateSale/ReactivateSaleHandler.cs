@@ -1,6 +1,7 @@
 using MediatR;
 using FluentValidation;
 using Ambev.DeveloperEvaluation.Domain.Repositories;
+using Ambev.DeveloperEvaluation.Domain.Specifications;
 
 namespace Ambev.DeveloperEvaluation.Application.Sales.ReactivateSale;
 
@@ -28,7 +29,8 @@ public class ReactivateSaleHandler : IRequestHandler<ReactivateSaleCommand, Reac
         if (sale is null)
             throw new KeyNotFoundException($"Sale with ID {command.Id} not found.");
 
-        if (!sale.IsCancelled)
+        var cancelledSaleSpec = new CancelledSaleSpecification();
+        if (!cancelledSaleSpec.IsSatisfiedBy(sale))
             throw new DomainException($"Sale with ID {command.Id} is not cancelled.");
 
         sale.Reactivate();

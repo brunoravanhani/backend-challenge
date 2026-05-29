@@ -14,6 +14,7 @@ public class SaleConfiguration : IEntityTypeConfiguration<Sale>
         builder.Property(s => s.Id).HasColumnType("uuid").HasDefaultValueSql("gen_random_uuid()");
 
         builder.Property(s => s.SaleNumber).IsRequired().HasMaxLength(50);
+        builder.HasIndex(s => s.SaleNumber).IsUnique();
         builder.Property(s => s.SaleDate).IsRequired();
         builder.Property(s => s.CustomerId).IsRequired().HasColumnType("uuid");
         builder.Property(s => s.Branch).IsRequired().HasMaxLength(100);

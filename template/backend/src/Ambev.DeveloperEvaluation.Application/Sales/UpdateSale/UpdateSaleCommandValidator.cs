@@ -10,7 +10,6 @@ public class UpdateSaleCommandValidator : AbstractValidator<UpdateSaleCommand>
     public UpdateSaleCommandValidator()
     {
         RuleFor(x => x.Id).NotEmpty();
-        RuleFor(x => x.SaleNumber).NotEmpty().MaximumLength(50);
         RuleFor(x => x.CustomerId).NotEmpty();
         RuleFor(x => x.Branch).NotEmpty().MaximumLength(100);
         RuleFor(x => x.Items).NotEmpty().WithMessage("A sale must have at least one item.");

@@ -5,7 +5,6 @@ namespace Ambev.DeveloperEvaluation.WebApi.Features.Sales.CreateSale;
 /// </summary>
 public class CreateSaleRequest
 {
-    public string SaleNumber { get; set; } = string.Empty;
     public DateTime SaleDate { get; set; }
     public Guid CustomerId { get; set; }
     public string Branch { get; set; } = string.Empty;

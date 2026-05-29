@@ -61,6 +61,9 @@ namespace Ambev.DeveloperEvaluation.ORM.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("SaleNumber")
+                        .IsUnique();
+
                     b.ToTable("Sales", (string)null);
                 });
 

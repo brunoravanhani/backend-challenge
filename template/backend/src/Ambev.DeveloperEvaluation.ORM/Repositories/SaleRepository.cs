@@ -35,6 +35,12 @@ public class SaleRepository : ISaleRepository
         return await _context.SaveChangesAsync(cancellationToken);
     }
 
+    public async Task<string> GetNextSaleNumberAsync(CancellationToken cancellationToken = default)
+    {
+        var count = await _context.Sales.CountAsync(cancellationToken);
+        return (count + 1).ToString("D6");
+    }
+
     public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default)
     {
         var sale = await _context.Sales.FirstOrDefaultAsync(s => s.Id == id, cancellationToken);

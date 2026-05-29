@@ -28,7 +28,8 @@ public class CreateSaleHandler : IRequestHandler<CreateSaleCommand, CreateSaleRe
         if (!validationResult.IsValid)
             throw new ValidationException(validationResult.Errors);
 
-        var sale = new Sale(command.SaleNumber, command.CustomerId, command.Branch);
+        var saleNumber = await _saleRepository.GetNextSaleNumberAsync(cancellationToken);
+        var sale = new Sale(saleNumber, command.CustomerId, command.Branch);
         sale.SaleDate = command.SaleDate == default ? sale.SaleDate : command.SaleDate;
 
         foreach (var itemCmd in command.Items)

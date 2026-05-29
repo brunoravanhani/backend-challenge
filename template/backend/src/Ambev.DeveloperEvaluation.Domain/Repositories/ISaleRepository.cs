@@ -23,6 +23,11 @@ public interface ISaleRepository
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Returns the next sequential sale number (e.g. "000001").
+    /// </summary>
+    Task<string> GetNextSaleNumberAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Deletes a sale from the repository
     /// </summary>
     Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default);

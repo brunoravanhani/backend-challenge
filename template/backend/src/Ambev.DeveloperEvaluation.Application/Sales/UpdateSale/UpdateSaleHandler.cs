@@ -36,7 +36,6 @@ public class UpdateSaleHandler : IRequestHandler<UpdateSaleCommand, UpdateSaleRe
         if (sale.IsCancelled)
             throw new DomainException("Cannot update a cancelled sale.");
 
-        sale.SaleNumber = command.SaleNumber;
         sale.SaleDate = command.SaleDate;
         sale.CustomerId = command.CustomerId;
         sale.Branch = command.Branch;
